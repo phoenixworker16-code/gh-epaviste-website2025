@@ -296,6 +296,69 @@ Toute modification réalisée avec l'aide d'une IA doit respecter :
 
 ---
 
+# DEC-009
+
+Date : 2026-10-11
+
+## Statut
+
+Validée
+
+## Sujet
+
+CSP, nonce et affichage du bouton du formulaire en production.
+
+## Contexte
+
+Un GATE de validation a été exécuté sur le projet compilé en production, après le diagnostic du warning `Prop nonce did not match` observé en développement.
+
+## Observations mesurées
+
+* Build de production Next.js 14.2.16 : PASS.
+* Génération statique : 1320/1320 pages.
+* CSP : aucune violation détectée pendant le parcours testé.
+* Nonce : cohérence vérifiée entre l'en-tête CSP et les scripts examinés.
+* Production : aucun warning d'hydratation lié au nonce relevé dans la console.
+* Navigation client `/` → `/services` → `/blog` → `/formulaire` → `/contact` : aucune erreur CSP ou JavaScript détectée.
+* Formulaire : bouton testé à 320, 360, 768 et 1440 px ; aucun débordement ni texte tronqué dans les mesures rapportées. Aucune demande réelle n'a été envoyée.
+* Samsung Galaxy A55 : après redémarrage du serveur de développement, le bouton s'affiche correctement sans rafraîchissement manuel. Le problème initial n'est actuellement plus reproductible.
+
+## Interprétations techniques
+
+* En développement, le warning `Prop nonce did not match` est compatible avec le masquage du nonce par le navigateur et la vérification de l'attribut par React.
+* Le test réalisé ne démontre pas que ce warning est corrigé dans le mode développement.
+* En production, l'absence du warning n'établit pas à elle seule que sa cause a disparu.
+
+## Décision
+
+Dans le périmètre de la présente décision (CSP / nonce), et sur la base des éléments disponibles, aucune modification n'est effectuée sur :
+
+* le CSS du bouton du formulaire ;
+* `middleware.ts` ;
+* `app/layout.tsx` ;
+* la Content-Security-Policy.
+
+Cette précision de périmètre est explicite : la présente décision ne signifie pas que le bouton du formulaire n'a fait l'objet d'aucune modification dans le projet. Les corrections responsive du bouton du formulaire (`components/formulaire-content.tsx`) et de la variante `size="lg"` de `components/ui/button.tsx` sont documentées séparément dans `docs/CHANGELOG.md` (commit `4dea4b8`) et ne relèvent pas de la présente décision.
+
+## Raison
+
+Aucune preuve ne justifie une modification, et toute intervention sur la CSP ou sur les attributs `nonce` présente un risque disproportionné au regard du bénéfice démontré.
+
+## Impact
+
+* L'implémentation CSP / nonce existante est conservée en l'état.
+* Le retrait de `unsafe-inline` et une éventuelle migration React / Next.js restent hors périmètre et nécessitent une analyse dédiée.
+* Ces éléments ne constituent pas une preuve que tous les risques de sécurité sont éliminés.
+* Toute nouvelle observation doit être traitée comme une preuve nouvelle, et non comme une validation automatique de la présente décision.
+
+## Traçabilité
+
+* Le diagnostic `connect-src` / `www.google.com` ne dispose d'aucune trace dans les documents du projet, dans les rapports locaux (`reports/`) ni dans l'historique Git disponibles au moment de la rédaction de cette décision.
+* Vérification effectuée en lecture seule : la directive `connect-src` de `middleware.ts` ne mentionne pas `www.google.com`, et la chaîne `www.google.com` n'apparaît dans aucun fichier suivi du dépôt, sur l'ensemble des révisions examinées.
+* Conséquence : la traçabilité de ce diagnostic reste à compléter. Aucune conclusion concernant `connect-src` et `www.google.com` ne doit être présentée comme établie.
+
+---
+
 # Nouvelles décisions
 
 Les futures décisions importantes doivent être ajoutées ici.

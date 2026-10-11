@@ -247,17 +247,17 @@ Date : À définir
 
 ## Version :
 
-À compléter
+Non attribuée — aucune version de release n'a été définie pour cette modification. Le champ reste volontairement non renseigné afin de ne pas introduire de numéro de version non validé.
 
 
 ## Date :
 
-À compléter
+2026-10-11 (date du commit `4dea4b8`) — date de la modification, et non date de release validée.
 
 
 ## Résumé :
 
-À compléter
+Correction responsive de la variante `size="lg"` de `components/ui/button.tsx` ; le détail figure dans la section `Changed` ci-dessous. Aucune version de release n'est déclarée par cette entrée.
 
 
 ## Added
@@ -269,7 +269,16 @@ Date : À définir
 ## Changed
 
 
-- 
+- `components/ui/button.tsx` — variante `size="lg"` : suppression de la hauteur fixe `h-11` (44 px), remplacée par un padding vertical `py-3` (0,75 rem) ; `px-8` et `min-h-[44px]` sont conservés.
+- Motif responsive : la hauteur fixe empêchait le bouton de s'adapter à un libellé réparti sur plusieurs lignes, le texte pouvant alors déborder du fond coloré du bouton.
+- Portée potentielle : la variante `size="lg"` est invoquée 55 fois dans 23 fichiers, dont `components/blocks/PageBuilder.tsx` (4 invocations), composant de rendu des pages communes. Aucune autre invocation de cette variante n'a été identifiée dans `app/` et `components/`.
+- Effet selon les consommateurs (analyse statique des classes réellement présentes dans le `className`) — catégorie A, 24 invocations portant `h-14` : hauteur fixe 56 px, non affectées par le changement (`components/blocks/PageBuilder.tsx` ×4 et 10 pages `app/blog/*` ×2).
+- Catégorie B — 20 invocations sans hauteur fixe ni classe de taille de texte : `app/a-propos/page.tsx` ×2, `app/avis-clients/page.tsx` ×2, `app/blog/combien-vaut-voiture-accidentee/page.tsx` ×2, `app/blog/comment-vendre-voiture-en-panne/page.tsx` ×2, `app/blog/epave-brulee-que-faire/page.tsx` ×2, `app/blog/vehicule-immobilise-solutions/page.tsx` ×2, `app/contact/page.tsx` ×2, `app/services/page.tsx` ×2, `app/services/[slug]/page.tsx` ×4. La taille de police de base reste `text-sm` (interligne 20 px) et la hauteur reste 44 px (12 px de padding vertical par côté, soit 24 px de padding vertical total, plus 20 px de ligne), ce qui correspond au plancher `min-h-[44px]`.
+- Catégorie C — 11 invocations sans hauteur fixe mais avec une classe de taille de texte : elles perdent la contrainte de hauteur fixe de 44 px. Neuf sont en `text-lg` : `app/page.tsx:70`, `app/page.tsx:335`, `app/page.tsx:343`, `app/services/page.tsx:85`, `components/formulaire-content.tsx:271`, `components/vehicules-content.tsx:87`, `components/vehicules-content.tsx:95`, `components/vehicules-content.tsx:305`, `components/vehicules-content.tsx:313`. Deux sont en `text-base` puis `sm:text-lg` : `app/page.tsx:376` et `app/page.tsx:381`.
+- Limite de cette analyse statique : la hauteur effective des 11 invocations de la catégorie C n'est pas garantie par les classes seules (libellé pouvant passer sur plusieurs lignes, présence de `whitespace-normal` chez certains consommateurs, priorité donnée aux classes du consommateur par `twMerge`). Une estimation sur une seule ligne donnerait environ 48 px (`text-base`, interligne 24 px) ou environ 52 px (`text-lg`, interligne 28 px) ; ces valeurs sont des estimations non mesurées et aucune de ces 11 invocations n'a été vérifiée isolément dans le navigateur.
+- Mesures réalisées — CTA du formulaire (serveur de développement local, navigateur automatisé Chrome 127 via Puppeteer, après hydratation React), viewports 320 / 360 / 390 / 430 / 768 / 1440 px : padding horizontal 16 px en dessous de 640 px puis 32 px au-delà, padding vertical 24 px par côté, soit 48 px de padding vertical total (valeur issue du `py-6` du consommateur, prioritaire après `twMerge` sur le `py-3` de la variante), hauteurs relevées 132 px (3 lignes) / 104 px (2 lignes) / 76 px (1 ligne), aucun débordement horizontal, aucune troncature verticale.
+- Mesures réalisées — CTA de la variante `lg` (PageBuilder), mêmes conditions, viewports 360 et 1440 px : hauteur 56 px, aucun débordement, aucune troncature.
+- Limites : ces mesures ne couvrent que les composants et les viewports cités. Elles ne constituent pas une preuve de non-régression globale : les 1320 pages générées n'ont pas été testées, aucune mesure n'a été réalisée sur appareil physique, et aucune vérification n'a été faite en build de production pour ce changement. Un build de production PASS et une génération 1320/1320 documentés par ailleurs (`docs/DECISIONS.md`, DEC-009) valident la compilation et la génération, et non le rendu visuel du bouton sur l'ensemble des 1320 pages.
 
 
 ## Fixed
