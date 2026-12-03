@@ -166,13 +166,13 @@ export default function SiteFooter() {
         <div className="border-t border-gray-800/60 pt-4 mt-4 mb-2">
           <nav className="flex flex-wrap justify-center items-center gap-x-2 gap-y-2 text-gray-300 text-xs sm:text-sm text-center" aria-label="Nos zones d'intervention">
             <span className="py-2 font-semibold text-[#FFC42B]">Nos zones d&apos;intervention en Île-de-France :</span>
-            <Link href="/enlevement-epave-paris" prefetch={false} className="inline-flex items-center min-h-[44px] whitespace-nowrap px-3 py-2 rounded transition-colors hover:bg-white hover:text-black">Épaviste Paris 75</Link> <span className="hidden sm:inline text-gray-600">|</span>
-            <Link href="/enlevement-epave-seine-et-marne" prefetch={false} className="inline-flex items-center min-h-[44px] whitespace-nowrap px-3 py-2 rounded transition-colors hover:bg-white hover:text-black">Épaviste Seine-et-Marne 77</Link> <span className="hidden sm:inline text-gray-600">|</span>
-            <Link href="/enlevement-epave-yvelines" prefetch={false} className="inline-flex items-center min-h-[44px] whitespace-nowrap px-3 py-2 rounded transition-colors hover:bg-white hover:text-black">Épaviste Yvelines 78</Link> <span className="hidden sm:inline text-gray-600">|</span>
-            <Link href="/enlevement-epave-essonne" prefetch={false} className="inline-flex items-center min-h-[44px] whitespace-nowrap px-3 py-2 rounded transition-colors hover:bg-white hover:text-black">Épaviste Essonne 91</Link> <span className="hidden sm:inline text-gray-600">|</span>
-            <Link href="/enlevement-epave-hauts-de-seine" prefetch={false} className="inline-flex items-center min-h-[44px] whitespace-nowrap px-3 py-2 rounded transition-colors hover:bg-white hover:text-black">Épaviste Hauts-de-Seine 92</Link> <span className="hidden sm:inline text-gray-600">|</span>
-            <Link href="/enlevement-epave-seine-saint-denis" prefetch={false} className="inline-flex items-center min-h-[44px] whitespace-nowrap px-3 py-2 rounded transition-colors hover:bg-white hover:text-black">Épaviste Seine-Saint-Denis 93</Link> <span className="hidden sm:inline text-gray-600">|</span>
-            <Link href="/enlevement-epave-val-de-marne" prefetch={false} className="inline-flex items-center min-h-[44px] whitespace-nowrap px-3 py-2 rounded transition-colors hover:bg-white hover:text-black">Épaviste Val-de-Marne 94</Link> <span className="hidden sm:inline text-gray-600">|</span>
+            <Link href="/enlevement-epave-paris" prefetch={false} className="inline-flex items-center min-h-[44px] whitespace-nowrap px-3 py-2 rounded transition-colors hover:bg-white hover:text-black">Épaviste Paris 75</Link> <span className="hidden sm:inline text-gray-400">|</span>
+            <Link href="/enlevement-epave-seine-et-marne" prefetch={false} className="inline-flex items-center min-h-[44px] whitespace-nowrap px-3 py-2 rounded transition-colors hover:bg-white hover:text-black">Épaviste Seine-et-Marne 77</Link> <span className="hidden sm:inline text-gray-400">|</span>
+            <Link href="/enlevement-epave-yvelines" prefetch={false} className="inline-flex items-center min-h-[44px] whitespace-nowrap px-3 py-2 rounded transition-colors hover:bg-white hover:text-black">Épaviste Yvelines 78</Link> <span className="hidden sm:inline text-gray-400">|</span>
+            <Link href="/enlevement-epave-essonne" prefetch={false} className="inline-flex items-center min-h-[44px] whitespace-nowrap px-3 py-2 rounded transition-colors hover:bg-white hover:text-black">Épaviste Essonne 91</Link> <span className="hidden sm:inline text-gray-400">|</span>
+            <Link href="/enlevement-epave-hauts-de-seine" prefetch={false} className="inline-flex items-center min-h-[44px] whitespace-nowrap px-3 py-2 rounded transition-colors hover:bg-white hover:text-black">Épaviste Hauts-de-Seine 92</Link> <span className="hidden sm:inline text-gray-400">|</span>
+            <Link href="/enlevement-epave-seine-saint-denis" prefetch={false} className="inline-flex items-center min-h-[44px] whitespace-nowrap px-3 py-2 rounded transition-colors hover:bg-white hover:text-black">Épaviste Seine-Saint-Denis 93</Link> <span className="hidden sm:inline text-gray-400">|</span>
+            <Link href="/enlevement-epave-val-de-marne" prefetch={false} className="inline-flex items-center min-h-[44px] whitespace-nowrap px-3 py-2 rounded transition-colors hover:bg-white hover:text-black">Épaviste Val-de-Marne 94</Link> <span className="hidden sm:inline text-gray-400">|</span>
             <Link href="/enlevement-epave-val-d-oise" prefetch={false} className="inline-flex items-center min-h-[44px] whitespace-nowrap px-3 py-2 rounded transition-colors hover:bg-white hover:text-black">Épaviste Val-d&apos;Oise 95</Link>
           </nav>
         </div>
@@ -182,7 +182,7 @@ export default function SiteFooter() {
           <p className="text-gray-300 text-xs">
             &copy; {new Date().getFullYear()} GH Épaviste. Tous droits réservés.
           </p>
-          <p className="text-gray-500 text-xs font-medium">
+          <p className="text-gray-400 text-xs font-medium">
             Powered By <span className="text-yellow-600">PhOeNiX</span>
           </p>
         </div>

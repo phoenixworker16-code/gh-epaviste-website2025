@@ -229,25 +229,25 @@ export default function RootLayout({
               />
             </div>
             <nav className="hidden xl:flex items-center space-x-6 xl:space-x-8">
-              <Link href="/" className="text-black hover:text-yellow-500 font-medium transition-colors p-2 min-h-[44px] flex items-center">
+              <Link href="/" className="text-black hover:text-yellow-700 font-medium transition-colors p-2 min-h-[44px] flex items-center">
                 ACCUEIL
               </Link>
-              <Link href="/services" className="text-black hover:text-yellow-500 font-medium transition-colors p-2 min-h-[44px] flex items-center">
+              <Link href="/services" className="text-black hover:text-yellow-700 font-medium transition-colors p-2 min-h-[44px] flex items-center">
                 SERVICES
               </Link>
-              <Link href="/vehicules" className="text-black hover:text-yellow-500 font-medium transition-colors p-2 min-h-[44px] flex items-center">
+              <Link href="/vehicules" className="text-black hover:text-yellow-700 font-medium transition-colors p-2 min-h-[44px] flex items-center">
                 NOS VÉHICULES
               </Link>
-              <Link href="/formulaire" className="text-black hover:text-yellow-500 font-medium transition-colors p-2 min-h-[44px] flex items-center">
+              <Link href="/formulaire" className="text-black hover:text-yellow-700 font-medium transition-colors p-2 min-h-[44px] flex items-center">
                 FORMULAIRE D'ENLÈVEMENT
               </Link>
-              <Link href="/blog" className="text-black hover:text-yellow-500 font-medium transition-colors p-2 min-h-[44px] flex items-center">
+              <Link href="/blog" className="text-black hover:text-yellow-700 font-medium transition-colors p-2 min-h-[44px] flex items-center">
                 BLOG
               </Link>
-              <Link href="/a-propos" className="text-black hover:text-yellow-500 font-medium transition-colors p-2 min-h-[44px] flex items-center">
+              <Link href="/a-propos" className="text-black hover:text-yellow-700 font-medium transition-colors p-2 min-h-[44px] flex items-center">
                 À PROPOS
               </Link>
-              <Link href="/contact" className="text-black hover:text-yellow-500 font-medium transition-colors p-2 min-h-[44px] flex items-center">
+              <Link href="/contact" className="text-black hover:text-yellow-700 font-medium transition-colors p-2 min-h-[44px] flex items-center">
                 CONTACT
               </Link>
             </nav>
@@ -256,7 +256,7 @@ export default function RootLayout({
                 <Phone className="w-4 h-4 mr-2" />
                 APPELER MAINTENANT
               </Link>
-              <Link href="tel:+33753120793" aria-label="Appeler l'épaviste au 07 53 12 07 93" className="xl:hidden flex items-center justify-center bg-yellow-500 hover:bg-yellow-600 text-black min-w-[44px] min-h-[44px] rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500">
+              <Link href="tel:+33753120793" aria-label="Appeler l'épaviste au 07 53 12 07 93" className="xl:hidden flex items-center justify-center bg-yellow-500 hover:bg-yellow-600 text-black min-w-[44px] min-h-[44px] rounded-lg transition-colors ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
                 <Phone className="w-5 h-5" />
               </Link>
               <MobileNav />

@@ -65,14 +65,15 @@ export default function HomePage() {
 
               {/* CTA Buttons */}
               <div className="hero-animate-5 flex flex-col sm:flex-row gap-4">
-                <Link href="/formulaire" className="w-full sm:w-auto">
-                  <Button
-                    size="lg"
-                    className="bg-yellow-500 hover:bg-yellow-400 text-black font-bold text-lg rounded-lg shadow-lg shadow-yellow-500/25 hover:shadow-yellow-500/40 transition-all duration-300 hover:-translate-y-1 w-full sm:w-auto whitespace-normal text-center"
-                  >
+                <Button
+                  size="lg"
+                  asChild
+                  className="bg-yellow-500 hover:bg-yellow-400 text-black font-bold text-lg rounded-lg shadow-lg shadow-yellow-500/25 hover:shadow-yellow-500/40 transition-all duration-300 hover:-translate-y-1 w-full sm:w-auto whitespace-normal text-center"
+                >
+                  <Link href="/formulaire">
                     DEMANDER UN ENLÈVEMENT GRATUIT
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             </div>
           </div>
@@ -158,10 +159,10 @@ export default function HomePage() {
                     <h3 className="text-lg font-bold mb-2 text-black">{vehicle.title}</h3>
                     <p className="text-gray-600 text-sm">{vehicle.desc}</p>
                     <div className="flex justify-center mt-3 space-x-2">
-                      <Badge variant="outline" className="text-xs border-yellow-500 text-yellow-600">
+                      <Badge variant="outline" className="text-xs border-yellow-700 text-yellow-700">
                         Accidentés
                       </Badge>
-                      <Badge variant="outline" className="text-xs border-yellow-500 text-yellow-600">
+                      <Badge variant="outline" className="text-xs border-yellow-700 text-yellow-700">
                         Brûlés
                       </Badge>
                     </div>
@@ -209,7 +210,7 @@ export default function HomePage() {
         <section className="py-16 bg-gray-50">
           <div className="container mx-auto px-4">
             <h2 className="text-3xl md:text-4xl font-bold text-center mb-4 text-black">
-              <span className="text-yellow-500">Épaviste :</span> Intervention Gratuite en Île-de-France
+              <span className="text-yellow-700">Épaviste :</span> Intervention Gratuite en Île-de-France
             </h2>
             <p className="text-center text-gray-600 max-w-2xl mx-auto mb-10 text-base">
               À la recherche d'un <strong>épaviste en Île-de-France</strong> ? Notre entreprise est spécialisée dans l'<strong>enlèvement d'épave gratuit</strong> et l'<strong>enlèvement de voiture hors d'usage</strong>. Nous intervenons rapidement pour prendre en charge votre véhicule et le confier aux filières spécialisées de recyclage, dans le respect de la réglementation en vigueur.
@@ -254,7 +255,7 @@ export default function HomePage() {
               </div>
             </div>
             {/* Mention de fraîcheur pour SEO */}
-            <div className="mt-12 text-center text-sm text-gray-400">
+            <div className="mt-12 text-center text-sm text-gray-500">
               <p>Services et zones d'intervention mis à jour pour 2026</p>
             </div>
           </div>
@@ -293,7 +294,7 @@ export default function HomePage() {
               ))}
             </div>
             <div className="text-center">
-              <Link href="/avis-clients" className="inline-flex items-center justify-center font-semibold text-yellow-600 hover:text-yellow-700 underline underline-offset-4 transition-colors">
+              <Link href="/avis-clients" className="inline-flex items-center justify-center font-semibold text-yellow-700 hover:text-yellow-800 underline underline-offset-4 transition-colors">
                 Voir tous les Avis Clients GH Épaviste | Témoignages
               </Link>
             </div>
@@ -330,23 +331,25 @@ export default function HomePage() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 mt-4 w-full sm:w-auto">
-                <Link href="/contact" className="w-full sm:w-auto">
-                  <Button
-                    size="lg"
-                    className="bg-yellow-500 hover:bg-yellow-400 text-black font-bold text-lg rounded-lg shadow-lg shadow-yellow-500/25 hover:shadow-yellow-500/40 transition-all duration-300 w-full"
-                  >
+                <Button
+                  size="lg"
+                  asChild
+                  className="bg-yellow-500 hover:bg-yellow-400 text-black font-bold text-lg rounded-lg shadow-lg shadow-yellow-500/25 hover:shadow-yellow-500/40 transition-all duration-300 w-full sm:w-auto"
+                >
+                  <Link href="/contact">
                     Vendre Mon Véhicule
-                  </Button>
-                </Link>
-                <Link href="/vehicules" className="w-full sm:w-auto">
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="border-black text-black hover:bg-black hover:text-white font-bold text-lg rounded-lg transition-all duration-300 w-full"
-                  >
+                  </Link>
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  asChild
+                  className="border-black text-black hover:bg-black hover:text-white font-bold text-lg rounded-lg transition-all duration-300 w-full sm:w-auto"
+                >
+                  <Link href="/vehicules">
                     Voir Nos Véhicules
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             </div>
 
@@ -372,11 +375,11 @@ export default function HomePage() {
               Contactez-nous dès maintenant pour un enlèvement gratuit et rapide
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Link href="/formulaire" className="w-full sm:w-auto">
-                <Button size="lg" className="bg-black hover:bg-gray-800 text-white font-bold w-full sm:w-auto text-base sm:text-lg">
+              <Button size="lg" asChild className="bg-black hover:bg-gray-800 text-white font-bold w-full sm:w-auto text-base sm:text-lg">
+                <Link href="/formulaire">
                   DEMANDER UN ENLÈVEMENT
-                </Button>
-              </Link>
+                </Link>
+              </Button>
               <Button
                 size="lg"
                 className="bg-black hover:bg-gray-800 text-yellow-500 font-bold w-full sm:w-auto text-base sm:text-lg shadow-lg hover:shadow-xl transition-all"

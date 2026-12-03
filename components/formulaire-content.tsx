@@ -108,7 +108,7 @@ export default function FormulaireContent() {
         <div className="container mx-auto px-4 max-w-4xl">
           <div className="text-center mb-12">
             <h1 className="text-4xl font-bold text-black mb-4">
-              Demande d&apos;Enlèvement d&apos;Épave <span className="text-yellow-500">Gratuit</span>
+              Demande d&apos;Enlèvement d&apos;Épave <span className="text-yellow-700">Gratuit</span>
             </h1>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
               Remplissez ce formulaire rapide et nous vous contacterons dans les plus brefs délais.
@@ -131,13 +131,13 @@ export default function FormulaireContent() {
                       <div className="grid md:grid-cols-2 gap-4">
                         <div>
                           <Label htmlFor="prenom" className="text-black font-medium">
-                            Prénom <span className="text-red-500">*</span>
+                            Prénom <span className="text-red-600">*</span>
                           </Label>
                           <Input
                             id="prenom"
                             value={formData.prenom}
                             onChange={(e) => handleChange("prenom", e.target.value)}
-                            className="mt-1 focus:border-yellow-500 focus:ring-yellow-500"
+                            className="mt-1 border-gray-500 focus:border-neutral-900"
                             placeholder="Votre prénom"
                             required
                             disabled={isSubmitting}
@@ -145,13 +145,13 @@ export default function FormulaireContent() {
                         </div>
                         <div>
                           <Label htmlFor="nom" className="text-black font-medium">
-                            Nom <span className="text-red-500">*</span>
+                            Nom <span className="text-red-600">*</span>
                           </Label>
                           <Input
                             id="nom"
                             value={formData.nom}
                             onChange={(e) => handleChange("nom", e.target.value)}
-                            className="mt-1 focus:border-yellow-500 focus:ring-yellow-500"
+                            className="mt-1 border-gray-500 focus:border-neutral-900"
                             placeholder="Votre nom"
                             required
                             disabled={isSubmitting}
@@ -161,14 +161,14 @@ export default function FormulaireContent() {
                       <div className="grid md:grid-cols-2 gap-4 mt-4">
                         <div>
                           <Label htmlFor="telephone" className="text-black font-medium">
-                            Téléphone <span className="text-red-500">*</span>
+                            Téléphone <span className="text-red-600">*</span>
                           </Label>
                           <Input
                             id="telephone"
                             type="tel"
                             value={formData.telephone}
                             onChange={(e) => handleChange("telephone", e.target.value)}
-                            className="mt-1 focus:border-yellow-500 focus:ring-yellow-500"
+                            className="mt-1 border-gray-500 focus:border-neutral-900"
                             placeholder="06 12 34 56 78"
                             required
                             disabled={isSubmitting}
@@ -183,7 +183,7 @@ export default function FormulaireContent() {
                             type="email"
                             value={formData.email}
                             onChange={(e) => handleChange("email", e.target.value)}
-                            className="mt-1 focus:border-yellow-500 focus:ring-yellow-500"
+                            className="mt-1 border-gray-500 focus:border-neutral-900"
                             placeholder="votre@email.com"
                             disabled={isSubmitting}
                           />
@@ -204,13 +204,13 @@ export default function FormulaireContent() {
                       </div>
                       <div>
                         <Label htmlFor="plaqueImmatriculation" className="text-black font-medium">
-                          Plaque d&apos;immatriculation <span className="text-red-500">*</span>
+                          Plaque d&apos;immatriculation <span className="text-red-600">*</span>
                         </Label>
                         <Input
                           id="plaqueImmatriculation"
                           value={formData.plaqueImmatriculation}
                           onChange={(e) => handleChange("plaqueImmatriculation", e.target.value)}
-                          className="mt-1 focus:border-yellow-500 focus:ring-yellow-500"
+                          className="mt-1 border-gray-500 focus:border-neutral-900"
                           placeholder="AA-123-BB"
                           required
                           disabled={isSubmitting}
@@ -219,13 +219,13 @@ export default function FormulaireContent() {
                       <div className="grid md:grid-cols-2 gap-4 mt-4">
                         <div>
                           <Label htmlFor="ville" className="text-black font-medium">
-                            Ville <span className="text-red-500">*</span>
+                            Ville <span className="text-red-600">*</span>
                           </Label>
                           <Input
                             id="ville"
                             value={formData.ville}
                             onChange={(e) => handleChange("ville", e.target.value)}
-                            className="mt-1 focus:border-yellow-500 focus:ring-yellow-500"
+                            className="mt-1 border-gray-500 focus:border-neutral-900"
                             placeholder="Ex: Paris, Créteil..."
                             required
                             disabled={isSubmitting}
@@ -233,13 +233,13 @@ export default function FormulaireContent() {
                         </div>
                         <div>
                           <Label htmlFor="codePostal" className="text-black font-medium">
-                            Code postal <span className="text-red-500">*</span>
+                            Code postal <span className="text-red-600">*</span>
                           </Label>
                           <Input
                             id="codePostal"
                             value={formData.codePostal}
                             onChange={(e) => handleChange("codePostal", e.target.value)}
-                            className="mt-1 focus:border-yellow-500 focus:ring-yellow-500"
+                            className="mt-1 border-gray-500 focus:border-neutral-900"
                             placeholder="75001"
                             required
                             disabled={isSubmitting}
@@ -254,13 +254,13 @@ export default function FormulaireContent() {
                     {/* Section: Message libre */}
                     <div>
                       <Label htmlFor="message" className="text-black font-medium">
-                        Message <span className="text-gray-400 font-normal text-sm">(facultatif)</span>
+                        Message <span className="text-gray-500 font-normal text-sm">(facultatif)</span>
                       </Label>
                       <Textarea
                         id="message"
                         value={formData.message}
                         onChange={(e) => handleChange("message", e.target.value)}
-                        className="mt-1 focus:border-yellow-500 focus:ring-yellow-500 min-h-[100px]"
+                        className="mt-1 border-gray-500 focus:border-neutral-900 min-h-[100px]"
                         placeholder="Décrivez votre demande (type de véhicule, situation particulière...)"
                         disabled={isSubmitting}
                       />
@@ -291,7 +291,7 @@ export default function FormulaireContent() {
                     <Phone className="w-5 h-5 text-yellow-500" aria-hidden="true" />
                     <div>
                       <h3 className="font-medium text-black">Téléphone</h3>
-                      <a href="tel:+33753120793" className="text-gray-600 hover:text-yellow-600" aria-label="Appeler au 07 53 12 07 93">
+                      <a href="tel:+33753120793" className="text-gray-600 hover:text-yellow-700" aria-label="Appeler au 07 53 12 07 93">
                         07 53 12 07 93
                       </a>
                     </div>
@@ -300,7 +300,7 @@ export default function FormulaireContent() {
                     <Mail className="w-5 h-5 text-yellow-500" aria-hidden="true" />
                     <div>
                       <h3 className="font-medium text-black">Email</h3>
-                      <a href="mailto:contact@gh-epaviste.fr" className="text-gray-600 hover:text-yellow-600" aria-label="Envoyer un email à contact@gh-epaviste.fr">
+                      <a href="mailto:contact@gh-epaviste.fr" className="text-gray-600 hover:text-yellow-700" aria-label="Envoyer un email à contact@gh-epaviste.fr">
                         contact@gh-epaviste.fr
                       </a>
                     </div>

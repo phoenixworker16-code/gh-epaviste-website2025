@@ -204,7 +204,7 @@ export default function ServicesPage() {
                         <Badge variant="outline" className="w-full text-center border-red-300 text-red-600">
                           Accidentés
                         </Badge>
-                        <Badge variant="outline" className="w-full text-center border-orange-300 text-orange-600">
+                        <Badge variant="outline" className="w-full text-center border-orange-300 text-orange-700">
                           Brûlés
                         </Badge>
                         <Badge variant="outline" className="w-full text-center border-gray-300 text-gray-600">
@@ -289,7 +289,7 @@ export default function ServicesPage() {
                       { code: "95", name: "Épaviste 95" },
                     ].map((dept) => (
                       <div key={dept.code} className="text-center p-3 bg-yellow-50 rounded-lg" role="listitem">
-                        <div className="text-2xl font-bold text-yellow-600">{dept.code}</div>
+                        <div className="text-2xl font-bold text-yellow-700">{dept.code}</div>
                         <div className="text-sm text-gray-700 font-semibold">{dept.name}</div>
                       </div>
                     ))}

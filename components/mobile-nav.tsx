@@ -28,7 +28,7 @@ export default function MobileNav() {
         {/* Bouton hamburger */}
         <SheetTrigger
           aria-label="Ouvrir le menu"
-          className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-black hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-500"
+          className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-black hover:bg-gray-100 transition-colors ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           <Menu className="w-6 h-6" aria-hidden="true" />
         </SheetTrigger>
@@ -53,7 +53,7 @@ export default function MobileNav() {
             {/* SheetClose : ferme le dialog Radix, restaure automatiquement le focus */}
             <SheetClose
               aria-label="Fermer le menu"
-              className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-black hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-500"
+              className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-black hover:bg-gray-100 transition-colors ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </SheetClose>
@@ -66,7 +66,7 @@ export default function MobileNav() {
                 <SheetClose asChild>
                   <Link
                     href={link.href}
-                    className="block px-6 py-4 text-black font-medium hover:bg-yellow-50 hover:text-yellow-600 transition-colors border-b border-gray-100 last:border-0 focus:outline-none focus:bg-yellow-50 focus:text-yellow-600"
+                    className="block px-6 py-4 text-black font-medium hover:bg-yellow-50 hover:text-yellow-700 transition-colors border-b border-gray-100 last:border-0 focus:bg-yellow-50 focus:text-yellow-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-[-4px]"
                   >
                     {link.label}
                   </Link>
@@ -80,7 +80,7 @@ export default function MobileNav() {
             <SheetClose asChild>
               <a
                 href="tel:+33753120793"
-                className="flex items-center justify-center gap-2 w-full bg-yellow-500 hover:bg-yellow-600 text-black font-bold px-4 py-3 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-yellow-700"
+                className="flex items-center justify-center gap-2 w-full bg-yellow-500 hover:bg-yellow-600 text-black font-bold px-4 py-3 rounded-lg transition-colors ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 <Phone className="w-4 h-4" aria-hidden="true" />
                 07 53 12 07 93

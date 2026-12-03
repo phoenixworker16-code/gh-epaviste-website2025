@@ -43,7 +43,7 @@ export default function BreadcrumbNav() {
             <li key={breadcrumb.href} className="flex items-center">
               {index === 0 && <Home className="w-4 h-4 mr-1" />}
               {index < breadcrumbs.length - 1 ? (
-                <Link href={breadcrumb.href} className="text-yellow-600 hover:text-yellow-700 font-medium">
+                <Link href={breadcrumb.href} className="text-yellow-800 hover:text-yellow-900 font-medium">
                   {breadcrumb.name}
                 </Link>
               ) : (
