@@ -242,7 +242,7 @@ Date : À définir
 ---
 
 
-# Version actuelle
+# Entrée précédente — 2026-10-11 (commit `4dea4b8`)
 
 
 ## Version :
@@ -291,6 +291,97 @@ Correction responsive de la variante `size="lg"` de `components/ui/button.tsx` ;
 
 
 - 
+
+
+---
+
+
+# Entrée précédente — 2026-12-03 (commit `d7ea1f9`)
+
+
+## Version :
+
+Non attribuée — aucune version de release n'a été déclarée pour cette modification (Phase 5 toujours EN COURS et non clôturée).
+
+
+## Date :
+
+2026-12-03 (date du commit `d7ea1f9`) — `fix(a11y,ux): corriger le focus clavier, les contrastes WCAG et le menu mobile (Phase 5)`.
+
+
+## Résumé :
+
+Mise en conformité ciblée du focus clavier, des contrastes WCAG et du menu mobile sur 8 fichiers via staging sélectif (`82 insertions, 73 suppressions`), sans inclusion des modifications SEO ou des 130 fichiers de communes restés hors commit dans le working tree.
+
+
+## Changed
+
+
+- Fichiers modifiés dans le commit `d7ea1f9` (8 fichiers) :
+  - `app/globals.css`
+  - `app/layout.tsx`
+  - `app/page.tsx`
+  - `app/services/page.tsx` (uniquement les hunks de contraste WCAG ; le hunk SEO sur `metadata.title` a été exclu)
+  - `components/breadcrumb-nav.tsx`
+  - `components/formulaire-content.tsx`
+  - `components/mobile-nav.tsx`
+  - `components/site-footer.tsx`
+
+
+## Fixed
+
+
+- Corrections du focus clavier (`focus-visible` / anneaux de focus et contraste de bordures), des contrastes WCAG et du comportement / contraste du menu mobile sur les 8 fichiers du commit `d7ea1f9`.
+
+
+## Validation et statut :
+
+- Vérifications Puppeteer réalisées localement sur le périmètre du commit `d7ea1f9` (`1280×900`, `375×812`, mode `forced-colors`).
+- Validation isolée exécutée sur le contenu exact de `HEAD` (`d7ea1f949b6d823ad50a79b6b5002e32b9257584`, hors modifications locales non commitées) :
+  - TypeScript (`npx tsc --noEmit`) : **PASS** (code sortie 0) ;
+  - Build (`npm run build` / `next build`) : **PASS**, **1320 pages** générées (code sortie 0) ;
+  - `npm run validate-batch` : **PASS**, **176 URL** explorées, **82 liens internes HTTP 200**, **0 erreur SEO**.
+- Statut de phase : **Phase 5 reste EN COURS et n'est pas clôturée** ; commit `d7ea1f9` poussé vers `origin/phase4-3-full-generation`.
+
+
+---
+
+
+# Version actuelle — 2026-12-20 (commits `61b0daa`, `c7a2962`, `a5f7bd8`)
+
+
+## Version :
+
+Non attribuée — aucune version de release déclarée (Phase 5 toujours EN COURS, Gate Phase 5 non clôturé).
+
+
+## Date :
+
+2026-12-20 — Trois commits techniques isolés Phase 5 sur `phase4-3-full-generation` :
+- `61b0daa` — `fix(a11y): fiabiliser le WhatsApp flottant et ses états de visibilité`
+- `c7a2962` — `fix(a11y): corriger le responsive de la page services`
+- `a5f7bd8` — `fix(a11y): corriger les contrastes et boutons imbriqués sur /contact`
+
+
+## Résumé :
+
+Intégration sélective et validée isolément des correctifs Phase 5 restants sur trois composants/pages, sans inclure les modifications SEO, les changements commerciaux/horaires ni les `1 262` fichiers communaux du working tree. Restauration préalable sur `HEAD` de `components/mobile-nav.tsx` et `components/ui/sheet.tsx` après audit Radix Dialog (`1.1.4`).
+
+
+## Fixed
+
+
+- **`components/whatsapp-float.tsx` (`61b0daa`, `D181EDFAE8A0427BCEDC1926A7EC0DF2E9DD9B817714BCB4CF2DC56D3FC79C1B`)** : conteneur neutre `display: contents` (`Option D`) isolant `aria-hidden` de Radix `hideOthers`, gestion complète du cycle de sortie modale (`hasActiveModal`, Correction A), état initial SSR `OCCLUDED_HIDDEN` anti-flash (`data-wa-evaluated="false"`, Correction B) et repositionnement de secours `FOCUSED_FALLBACK` sans chevauchement.
+- **`app/services/page.tsx` (`c7a2962`)** : staging partiel des deux hunks responsive uniquement (`4 insertions, 4 suppressions`) corrigeant le conteneur/H1 (`pl-4 sm:pl-6 max-w-full`, `text-4xl sm:text-5xl`) et le CTA C6 (`w-full sm:w-auto whitespace-normal text-center`) sans débordement à `320 px` (hunks SEO/horaires/formatage exclus).
+- **`app/contact/page.tsx` (`a5f7bd8`)** : patch A11y chirurgical (`14 insertions, 14 suppressions`) appliquant `text-neutral-600` (H1 et icônes décoratives), `text-yellow-700 hover:text-yellow-800` (téléphone), `hover:text-yellow-700` (email) et `Button asChild` (suppression des imbrications `<a>` / `<button>`) sans toucher aux modifications commerciales locales.
+
+
+## Validation et limites :
+
+- **Validations unitaires isolées (`61b0daa`, `c7a2962`, `a5f7bd8`)** : ESLint `0`, `npx tsc --noEmit --incremental false` `0`, `npm run build` **PASS** (`1320` pages) ; Puppeteer `/services` `320–1440 px` **PASS** ; `axe-core` `/contact` (`320×800`, `375×812`, `1280×900`) **0** violation `color-contrast` / `nested-interactive` ; `MobileNav` clavier (`Tab`, `Shift+Tab`, `Échap`, restitution focus, **0** warning Radix) **PASS**.
+- **Validation combinée sur l'export exact de `HEAD` (`a5f7bd8`)** : `npm run validate-batch` **PASS** (code sortie `0`, **176** URLs explorées, **82** liens internes HTTP `200`, **0** erreur 404/réseau, **0** erreur SEO On-Page, **0** doublon).
+- **Limites et critères encore ouverts** : Phase 5 **non clôturée** (`iPhone` physique, `WAVE` et `Accessibility Insights` NON VALIDÉS ; `Lighthouse` PARTIEL car baseline `03/12` et Preview `15/12` antérieures aux 3 commits ; responsive `/contact` PARTIEL avec `docOverflowX` `59` à `320×800` et `4` à `375×812` ; anomalies modérées résiduelles `heading-order`, `landmark-unique`, `region` sur `/contact` ; contrôle SEO production post-push requis).
+- **État Git** : les trois commits `61b0daa`, `c7a2962` et `a5f7bd8` restent **en attente de push** vers `origin/phase4-3-full-generation` ; `1 302` entrées `--short` / `1 324` entrées `--porcelain=v1 -uall` conservées localement.
 
 
 ---

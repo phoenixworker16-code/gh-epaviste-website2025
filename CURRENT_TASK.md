@@ -99,7 +99,12 @@ Les travaux UX/UI précédents comprennent notamment :
 - validation ESLint ;
 - validation TypeScript ;
 - validation Build ;
-- validation du rendu généré.
+- validation du rendu généré ;
+- commit Phase 5 `d7ea1f9` (focus clavier, contrastes WCAG et menu mobile sur 8 fichiers : `app/globals.css`, `app/layout.tsx`, `app/page.tsx`, `app/services/page.tsx` pour les contrastes uniquement, `components/breadcrumb-nav.tsx`, `components/formulaire-content.tsx`, `components/mobile-nav.tsx`, `components/site-footer.tsx`), avec vérification Puppeteer (`1280×900`, `375×812`, `forced-colors`) et validation isolée complète sur `HEAD` ;
+- commit Phase 5 `61b0daa` (`components/whatsapp-float.tsx` — fiabilisation anti-collision, états de visibilité, `MODAL_HIDDEN` / `OCCLUDED_HIDDEN` / `FOCUSED_FALLBACK`, Option D + A + B) ;
+- commit Phase 5 `c7a2962` (`app/services/page.tsx` — adaptation responsive H1 et CTA C6 sur `320`–`1440 px`, staging partiel sans hunk SEO/horaires) ;
+- commit Phase 5 `a5f7bd8` (`app/contact/page.tsx` — contrastes WCAG et suppression des boutons/liens imbriqués via `Button asChild`, patch chirurgical sans modifications commerciales) ;
+- restauration sur `HEAD` de `components/mobile-nav.tsx` et `components/ui/sheet.tsx` avec tests clavier (`Tab`, `Shift+Tab`, `Échap`, restitution focus) et `0` warning Radix `Missing Description`.
 
 La Phase 11 — Audit Header & Navigation Responsive + Correction Focus Trap Mobile — a été clôturée avec succès selon le dernier `HANDOVER.md`.
 
@@ -220,12 +225,19 @@ En cas d'incertitude :
 
 Les validations techniques précédemment documentées comprennent :
 
-- [x] ESLint / Lint validé ;
-- [x] TypeScript validé ;
-- [x] Build validé ;
-- [x] `validate-batch` validé ;
+- [x] ESLint / Lint validé (y compris sur les lots isolés `61b0daa`, `c7a2962`, `a5f7bd8`) ;
+- [x] TypeScript validé (`npx tsc --noEmit --incremental false` isolé sur `61b0daa`, `c7a2962`, `a5f7bd8` : PASS, code sortie 0) ;
+- [x] Build validé (`npm run build` isolé sur `61b0daa`, `c7a2962`, `a5f7bd8` : PASS, 1320/1320 pages, code sortie 0) ;
+- [x] `validate-batch` combiné validé sur l'export exact de `HEAD = a5f7bd8` (`npm run validate-batch` isolé : PASS, code sortie 0, **176** URLs explorées, **82** liens internes contrôlés / **82** HTTP 200, **0** erreur 404/réseau, **0** erreur SEO On-Page, **0** doublon détecté) ;
 - [x] validation du Pipeline V4 ;
 - [x] validation de la commune de référence Levallois-Perret.
+
+État Git actuel vérifié (`2026-12-20`) :
+
+- Branche : `phase4-3-full-generation`
+- `HEAD` : `a5f7bd82e94fd7e3732e46985e767733b9a76ffc` (`a5f7bd8`)
+- Avance locale : 3 commits non poussés (`61b0daa`, `c7a2962`, `a5f7bd8`) devant `origin/phase4-3-full-generation` (`d7ea1f9` déjà poussé)
+- Index Git : vide (0 fichier stagé) ; `1 302` entrées `--short` / `1 324` entrées `--porcelain=v1 -uall` locales non commitées intégralement préservées.
 
 Toute nouvelle modification doit refaire les validations obligatoires applicables conformément à `AI_RULES.md`, `docs/QUALITY_GATE.md` et `docs/WORKFLOW.md`.
 
@@ -260,19 +272,19 @@ La Phase 5 sera considérée comme terminée lorsque les critères définis dans
 
 Notamment :
 
-- [ ] UX validée ;
-- [ ] UI validée ;
-- [ ] responsive validé ;
-- [ ] Android validé ;
-- [ ] iPhone validé ;
-- [ ] accessibilité validée ;
-- [ ] Lighthouse validé ;
-- [ ] WAVE validé ;
-- [ ] Accessibility Insights validé ;
-- [ ] Design System stabilisé ;
-- [ ] aucune régression SEO détectée ;
-- [ ] aucune régression fonctionnelle détectée ;
-- [ ] validations techniques obligatoires PASS.
+- [x] UX validée (sur les périmètres corrigés : `4dea4b8`, `d7ea1f9`, `61b0daa`, `c7a2962`, `mobile-nav.tsx` restauré sur `HEAD`) ;
+- [x] UI validée (sur les périmètres corrigés : `d7ea1f9`, `c7a2962`, `a5f7bd8`, `61b0daa`) ;
+- [ ] responsive validé (**PARTIEL** : `/services` 320–1440 px et `/vehicules`, `/formulaire`, `/` PASS ; réserve sur `/contact` avec `docOverflowX = 59` à `320×800` et `4` à `375×812` lors de l'audit du `20/12/2026`) ;
+- [x] Android validé (**PASS historique du `18/11/2026`**, `TASK-5-T01` sur smartphone Android physique, antérieur aux commits `d7ea1f9`, `61b0daa`, `c7a2962`, `a5f7bd8`) ;
+- [ ] iPhone validé (**NON VALIDÉ** — aucune preuve sur appareil iOS physique) ;
+- [ ] accessibilité validée (**PARTIEL** : `0` violation `color-contrast` et `nested-interactive` via `axe-core` sur `/contact` `a5f7bd8`, `mobile-nav.tsx` sans warning Radix, `WhatsAppFloat` `61b0daa` ; anomalies résiduelles documentées sur `/contact` : `heading-order`, `landmark-unique`, `region`) ;
+- [ ] Lighthouse validé (**PARTIEL** : baseline `03/12` Perf `99`/A11y `92`/BP `100`/SEO `100` et Preview Vercel `15/12` A11y `100/100`, SEO `69/100` `noindex` Preview, antérieures aux trois derniers commits) ;
+- [ ] WAVE validé (**NON VALIDÉ**) ;
+- [ ] Accessibility Insights validé (**NON VALIDÉ**) ;
+- [x] Design System stabilisé (`--ring`, `Button size="lg"` `min-h-[44px]`, `Sheet` restauré, `forced-colors`) ;
+- [ ] aucune régression SEO détectée (**PARTIEL** : validation technique combinée `validate-batch` sur `a5f7bd8` PASS `0` erreur SEO ; contrôle production post-push encore requis) ;
+- [x] aucune régression fonctionnelle détectée (sur les périmètres testés : `MobileNav`, `WhatsAppFloat`, `/services`, `/contact`, formulaire `TASK-5-T01`) ;
+- [x] validations techniques obligatoires PASS (lint, TypeScript, build 1320 pages, `validate-batch` combiné sur `HEAD = a5f7bd8`).
 
 ---
 
@@ -404,3 +416,32 @@ La stabilité, la qualité et la cohérence du projet priment sur la vitesse d'e
 **BATCH 80 : STOP**
 
 **1326 COMMUNES : STOP**
+
+## TASK-5-T01 – Android tactile validation – clôture documentaire
+
+**Statut : TERMINÉ**  
+
+### Résultats fonctionnels
+- Ouverture du menu mobile : PASS
+- Fermeture du menu via bouton X : PASS
+- Fermeture du menu via overlay : PASS
+- Retour Android : PASS
+- Navigation via menu : PASS
+- Swipe du menu : PASS — testé et confirmé par l'utilisateur sur smartphone Android. Le geste déclenche le retour vers la page précédente
+- Affichage du formulaire : PASS
+- Validation client du formulaire : PASS
+- Envoi réel du formulaire : DEVIATION – soumission effectuée, email reçu (PASS confirmé par utilisateur)
+
+### Preuves disponibles
+- Captures d’écran des étapes du menu (voir pièces jointes).
+- Capture d’écran du toast de succès après soumission réelle.
+- Aucun enregistrement d’envoi invalide.
+
+### Observations utilisateur
+- La soumission réelle était une déviation du protocole, elle a été notée mais ne remet pas en cause la fonctionnalité.
+- Aucun autre problème détecté.
+
+### Déviation documentée
+Le protocole initial interdisait toute soumission. Une soumission réelle a été effectuée pendant les tests, entraînant l’envoi d’un email à `contact@gh-epaviste.fr`. Cette déviation est consignée ici.
+
+---

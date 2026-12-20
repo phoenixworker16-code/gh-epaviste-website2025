@@ -20,42 +20,56 @@ En cas de contradiction, appliquer la hiérarchie définie dans `AI_RULES.md`.
 
 # Dernière mise à jour
 
-Date : 2026-10-11
+Date : 2026-12-20
 
-Session : Commit A UX/UI local (menu mobile + hauteur des boutons) — documentation préparée pour un Commit B non exécuté
+Session : Consolidation Phase 5 après commits isolés (`61b0daa`, `c7a2962`, `a5f7bd8`), restauration de `mobile-nav.tsx`/`sheet.tsx` et validation combinée `validate-batch` sur `HEAD`
 
-Assistant : Antigravity / ChatGPT
+Assistant : Antigravity
 
 ## Historique des mises à jour
 
-- 2026-10-11 : Commit A `4dea4b8` créé localement ; aucun push ; Commit B documentaire en attente d'un audit indépendant puis d'une autorisation explicite.
+- 2026-12-20 : validation combinée isolée sur `HEAD = a5f7bd8` PASS (`npm run validate-batch` : code sortie `0`, `176` URLs explorées, `82` liens internes HTTP `200`, `0` erreur 404/réseau, `0` erreur SEO On-Page, `0` doublon ; preuve `scratch/head-a5f7bd8-val-20261220-proofs/validate-batch.log`) ; synchronisation documentaire de `CURRENT_TASK.md`, `HANDOVER.md` et `docs/CHANGELOG.md`.
+- 2026-12-20 : création séquentielle des 3 commits Phase 5 sur `phase4-3-full-generation` (`61b0daa` WhatsApp flottant, `c7a2962` responsive `/services`, `a5f7bd8` A11y `/contact`) et restauration de `components/mobile-nav.tsx` / `components/ui/sheet.tsx` sur `HEAD` (0 warning Radix).
+- 2026-12-03 : validation isolée sur `HEAD` (`d7ea1f9`) PASS (`npx tsc --noEmit`, `npm run build` 1320 pages, `npm run validate-batch` 176 URL / 82 liens HTTP 200 / 0 erreur SEO) ; synchronisation documentaire de `HANDOVER.md` et `CURRENT_TASK.md`, puis push de `d7ea1f9` vers `origin/phase4-3-full-generation`.
+- 2026-10-11 : Commit A `4dea4b8` créé localement (`fix(ux): fiabiliser le menu mobile et la hauteur des boutons`), suivi du commit documentaire `3d26541`.
 - 2026-10-08 : passage officiel Phase 4.3 → Phase 5 + synchronisation documentaire.
 
 ---
 
-# État Git et travaux en cours (2026-10-11)
+# État Git et travaux en cours (2026-12-20)
 
 ## Dépôt local
 
 * Branche : `phase4-3-full-generation`.
-* HEAD : `4dea4b8b2da9949b88c339cab011f90d54605034` — `fix(ux): fiabiliser le menu mobile et la hauteur des boutons` (Commit A).
-* Commit A : créé localement ; il porte sur `components/formulaire-content.tsx`, `components/mobile-nav.tsx` et `components/ui/button.tsx`.
-* Push : aucun. La branche locale est en avance de 1 commit sur `origin/phase4-3-full-generation`.
-* Commit B : non exécuté. Il concerne uniquement la documentation (`CURRENT_TASK.md`, `HANDOVER.md`, `docs/DECISIONS.md`, `docs/CHANGELOG.md`) et reste en attente d'un audit indépendant puis d'une autorisation explicite.
-* Index Git : vide au moment de la rédaction de cette mise à jour.
+* `HEAD` : `a5f7bd82e94fd7e3732e46985e767733b9a76ffc` (`a5f7bd8`) — `fix(a11y): corriger les contrastes et boutons imbriqués sur /contact`.
+* Trois commits locaux créés et **en attente de push** (avance de 3 commits sur `origin/phase4-3-full-generation`, où `d7ea1f9` est déjà publié) :
+  1. `61b0daa` — `fix(a11y): fiabiliser le WhatsApp flottant et ses états de visibilité`
+  2. `c7a2962` — `fix(a11y): corriger le responsive de la page services`
+  3. `a5f7bd8` — `fix(a11y): corriger les contrastes et boutons imbriqués sur /contact`
+* Validation combinée isolée sur l'export exact de `HEAD` (`a5f7bd8`, sans les modifications locales non commitées) :
+  * `npm run validate-batch` : **PASS** (code sortie `0`, **176** URLs explorées, **82** liens internes HTTP `200`, **0** erreur 404/réseau, **0** erreur SEO On-Page, **0** doublon) ;
+  * Chemin du rapport de preuve : `C:\Users\Administrateur\.gemini\antigravity\brain\8ea4fcc3-ebdd-4c11-acdf-9901ca6b0d77\scratch\head-a5f7bd8-val-20261220-proofs\validate-batch.log`.
+* Validations unitaires isolées préalables par lot (`61b0daa`, `c7a2962`, `a5f7bd8`) : ESLint `0`, `npx tsc --noEmit --incremental false` `0`, `npm run build` `1320/1320` pages PASS, Puppeteer `/services` `320–1440 px` PASS, `axe-core` `/contact` `0` violation `color-contrast` / `nested-interactive`, `mobile-nav.tsx` clavier/`0` warning Radix PASS.
+* Push : aucun pour les 3 derniers commits (`61b0daa`, `c7a2962`, `a5f7bd8`).
+* Index Git : vide (`0` fichier stagé).
+* Working tree local (**dépôt non propre — volontairement préservé**) : **`1 302` entrées `--short` / `1 324` entrées `--porcelain=v1 -uall`** (lot commercial/horaires, `app/sitemap.ts`, `components/internal-linking.tsx`, `1 262 data/cities/*.ts`, `reports/`, `tmp/`, `.claude/`, artefacts racine), toutes préservées intactes hors périmètre Phase 5.
+* Prochaine action : finaliser la traçabilité documentaire (synchronisation de `CURRENT_TASK.md`, `HANDOVER.md`, `docs/CHANGELOG.md`), puis demander l'autorisation de **commit** et de **push** séparément.
 
 ## État des phases
 
 * Phase 4.3 SEO / indexation : terminée.
-* Phase 5 UX/UI Premium : toujours EN COURS ; les critères globaux de clôture ne sont pas satisfaits.
+* Phase 5 UX/UI Premium : toujours **EN COURS** (Gate Phase 5 non clôturé).
 * Phase 11 UX/UI : CLOSED.
-* Phase 6 SEO local, Batch 80 et génération des 1326 communes : STOP.
+* Phase 6 SEO local, Batch 80 et génération des 1326 communes : **STOP**.
 
 ## Validations non acquises à ce stade
 
-* Contrôles externes (Google Rich Results Test, PageSpeed Insights Mobile et Desktop, Google Business Profile) : non validés faute de preuve.
-* Commit A : aucune vérification en build de production et aucune mesure sur appareil physique pour ce changement.
-* Documentation (Commit B) : aucune validation documentaire effectuée à ce stade.
+* **iPhone physique** : NON VALIDÉ (aucune preuve sur appareil iOS).
+* **WAVE** et **Accessibility Insights** : NON VALIDÉS.
+* **Lighthouse** : PARTIEL (baseline `03/12` Perf `99`/A11y `92`/BP `100`/SEO `100` et Preview Vercel `15/12` A11y `100/100`, SEO `69/100` `noindex` Preview sont antérieures à `61b0daa`, `c7a2962`, `a5f7bd8`).
+* **Responsive `/contact`** : PARTIEL (`docOverflowX = 59` à `320×800` et `4` à `375×812` relevés le `20/12`).
+* **Accessibilité `/contact`** : PARTIEL (anomalies modérées résiduelles `heading-order`, `landmark-unique`, `region`).
+* **Contrôles externes / production post-push** : Google Rich Results Test, PageSpeed Insights Mobile/Desktop, Google Business Profile et contrôle SEO production après publication des nouveaux commits.
 
 ---
 
@@ -239,6 +253,19 @@ Cette différence est considérée comme non bloquante tant qu'aucune nouvelle p
 ### Phase 11
 
 **CLOSED**
+
+## Phase 5 — Commit `d7ea1f9` (A11y, focus clavier, contrastes WCAG et menu mobile)
+
+Statut :
+
+**VALIDÉ ISOLÉMENT (PHASE 5 TOUJOURS EN COURS)**
+
+Travail inclus dans `d7ea1f9` (staging sélectif de 8 fichiers, hors changement SEO de titre sur `app/services/page.tsx`) :
+
+- `app/globals.css`, `app/layout.tsx`, `app/page.tsx`, `app/services/page.tsx` (hunks de contraste uniquement) ;
+- `components/breadcrumb-nav.tsx`, `components/formulaire-content.tsx`, `components/mobile-nav.tsx`, `components/site-footer.tsx` ;
+- vérifications Puppeteer locales sur ce périmètre (`1280×900`, `375×812`, `forced-colors`) ;
+- validation isolée sur `HEAD = d7ea1f9` : TypeScript (`npx tsc --noEmit`) PASS, Build (`npm run build`) PASS (1320 pages), `npm run validate-batch` PASS (176 URL, 82 liens HTTP 200, 0 erreur SEO).
 
 ---
 
@@ -569,4 +596,4 @@ Aucune modification ou génération ne doit être effectuée avant résolution d
 
 **1326 COMMUNES : STOP**
 
-**PROCHAINE ORIENTATION : POURSUITE CONTRÔLÉE DE LA PHASE 5 UX/UI**
+**PROCHAINE ACTION : DEMANDER L'AUTORISATION DE COMMIT DOCUMENTAIRE PUIS L'AUTORISATION DE PUSH DES COMMITS PHASE 5 (`61b0daa`, `c7a2962`, `a5f7bd8` + DOC)**
