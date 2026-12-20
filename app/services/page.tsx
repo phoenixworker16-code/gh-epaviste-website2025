@@ -70,8 +70,8 @@ export default function ServicesPage() {
           <div className="container relative mx-auto px-6 lg:px-12 xl:px-20 z-10 flex flex-col lg:flex-row min-h-[85vh] lg:min-h-[600px]">
             {/* Côté GAUCHE : Texte */}
             <div className="w-full lg:w-1/2 flex flex-col items-start justify-center py-16 lg:py-24 text-left lg:pr-16">
-              <div className="border-l-4 border-yellow-500 pl-6 mb-8">
-                <h1 id="hero-services-heading" className="text-5xl lg:text-6xl xl:text-[4.5rem] font-sans font-bold text-white leading-tight tracking-tight">
+              <div className="border-l-4 border-yellow-500 pl-4 sm:pl-6 mb-8 max-w-full">
+                <h1 id="hero-services-heading" className="text-4xl sm:text-5xl lg:text-6xl xl:text-[4.5rem] font-sans font-bold text-white leading-tight tracking-tight">
                   Nos Services <br className="hidden sm:block" /> d&apos;Enlèvement
                 </h1>
               </div>
@@ -80,10 +80,10 @@ export default function ServicesPage() {
                 GH Épaviste vous propose une gamme complète de services pour l&apos;enlèvement gratuit de tous types de véhicules en Île-de-France.
               </p>
 
-              <div className="mt-4">
+              <div className="mt-4 w-full sm:w-auto">
                 <Button
                   size="lg"
-                  className="bg-yellow-500 hover:bg-yellow-400 text-black font-bold text-lg rounded-lg shadow-lg shadow-yellow-500/25 hover:shadow-yellow-500/40 transition-all duration-300 hover:-translate-y-1 w-full sm:w-auto"
+                  className="bg-yellow-500 hover:bg-yellow-400 text-black font-bold text-lg rounded-lg shadow-lg shadow-yellow-500/25 hover:shadow-yellow-500/40 transition-all duration-300 hover:-translate-y-1 w-full sm:w-auto whitespace-normal text-center"
                   asChild
                 >
                   <Link href="/formulaire" aria-label="Demander un enlèvement gratuit de votre épave">
