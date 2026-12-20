@@ -40,7 +40,7 @@ export default function ContactPage() {
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="text-center mb-12">
             <h1 className="text-4xl font-bold text-black mb-4">
-              Contactez <span className="text-yellow-500">GH Épaviste</span>
+              Contactez <span className="text-neutral-600">GH Épaviste</span>
             </h1>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
               Une épave à enlever ? Contactez-nous dès maintenant pour un service rapide et gratuit en Île-de-France.
@@ -53,16 +53,16 @@ export default function ContactPage() {
               <Card>
                 <CardHeader>
                   <CardTitle id="contact-direct-heading" className="text-2xl text-black flex items-center">
-                    <Phone className="w-6 h-6 text-yellow-500 mr-3" aria-hidden="true" />
+                    <Phone className="w-6 h-6 text-neutral-600 mr-3" aria-hidden="true" />
                     Contact Direct
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <div className="flex items-center space-x-4 p-4 bg-yellow-50 rounded-lg">
-                    <Phone className="w-8 h-8 text-yellow-500" aria-hidden="true" />
+                    <Phone className="w-8 h-8 text-neutral-600" aria-hidden="true" />
                     <div>
                       <h3 className="font-bold text-black text-lg">Téléphone</h3>
-                      <a href="tel:+33753120793" className="text-2xl font-bold text-yellow-600 hover:text-yellow-700" aria-label="Appeler au 00 33 7 53 12 07 93">
+                      <a href="tel:+33753120793" className="text-2xl font-bold text-yellow-700 hover:text-yellow-800" aria-label="Appeler au 00 33 7 53 12 07 93">
                         00 33 7 53 12 07 93
                       </a>
                       <p className="text-sm text-gray-600">Disponible 24h/24 - 7j/7</p>
@@ -70,10 +70,10 @@ export default function ContactPage() {
                   </div>
 
                   <div className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
-                    <Mail className="w-8 h-8 text-yellow-500" aria-hidden="true" />
+                    <Mail className="w-8 h-8 text-neutral-600" aria-hidden="true" />
                     <div>
                       <h3 className="font-bold text-black text-lg">Email</h3>
-                      <a href="mailto:contact@gh-epaviste.fr" className="text-lg text-gray-700 hover:text-yellow-600" aria-label="Envoyer un email à contact@gh-epaviste.fr">
+                      <a href="mailto:contact@gh-epaviste.fr" className="text-lg text-gray-700 hover:text-yellow-700" aria-label="Envoyer un email à contact@gh-epaviste.fr">
                         contact@gh-epaviste.fr
                       </a>
                       <p className="text-sm text-gray-600">Réponse sous 2h</p>
@@ -81,7 +81,7 @@ export default function ContactPage() {
                   </div>
 
                   <div className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
-                    <MapPin className="w-8 h-8 text-yellow-500" aria-hidden="true" />
+                    <MapPin className="w-8 h-8 text-neutral-600" aria-hidden="true" />
                     <div>
                       <h3 className="font-bold text-black text-lg">Zone d&apos;intervention</h3>
                       <p className="text-lg text-gray-700">Île-de-France</p>
@@ -90,7 +90,7 @@ export default function ContactPage() {
                   </div>
 
                   <div className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
-                    <Clock className="w-8 h-8 text-yellow-500" aria-hidden="true" />
+                    <Clock className="w-8 h-8 text-neutral-600" aria-hidden="true" />
                     <div>
                       <h3 className="font-bold text-black text-lg">Horaires</h3>
                       <p className="text-lg text-gray-700">24h/24 - 7j/7</p>
@@ -104,9 +104,9 @@ export default function ContactPage() {
                 <CardContent className="p-6 text-center">
                   <h2 className="text-2xl font-bold text-black mb-4">Intervention Immédiate</h2>
                   <p className="text-black mb-6">Besoin d&apos;un enlèvement urgent ? Appelez-nous maintenant !</p>
-                  <Button size="lg" className="bg-black hover:bg-gray-800 text-white font-bold">
-                    <Phone className="w-5 h-5 mr-2" aria-hidden="true" />
+                  <Button asChild size="lg" className="bg-black hover:bg-gray-800 text-white font-bold">
                     <a href="tel:+33753120793" aria-label="Appeler maintenant pour une intervention immédiate">
+                      <Phone className="w-5 h-5 mr-2" aria-hidden="true" />
                       APPELER MAINTENANT
                     </a>
                   </Button>
@@ -129,11 +129,11 @@ export default function ContactPage() {
                         Pour une prise en charge optimale, utilisez notre formulaire complet qui nous permet de mieux
                         préparer votre enlèvement.
                       </p>
-                      <Link href="/formulaire">
-                        <Button size="lg" className="bg-yellow-500 hover:bg-yellow-600 text-black font-bold" aria-label="Accéder au formulaire d&apos;enlèvement détaillé">
+                      <Button asChild size="lg" className="bg-yellow-500 hover:bg-yellow-600 text-black font-bold">
+                        <Link href="/formulaire">
                           ACCÉDER AU FORMULAIRE
-                        </Button>
-                      </Link>
+                        </Link>
+                      </Button>
                     </div>
 
                     <div className="space-y-4">
