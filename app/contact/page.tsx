@@ -47,9 +47,9 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Informations de contact */}
-            <section aria-labelledby="contact-direct-heading">
+            <section aria-labelledby="contact-direct-heading" className="min-w-0">
               <Card>
                 <CardHeader>
                   <CardTitle id="contact-direct-heading" className="text-2xl text-black flex items-center">
@@ -62,8 +62,8 @@ export default function ContactPage() {
                     <Phone className="w-8 h-8 text-neutral-600" aria-hidden="true" />
                     <div>
                       <h3 className="font-bold text-black text-lg">Téléphone</h3>
-                      <a href="tel:+33753120793" className="text-2xl font-bold text-yellow-700 hover:text-yellow-800" aria-label="Appeler au 00 33 7 53 12 07 93">
-                        00 33 7 53 12 07 93
+                      <a href="tel:+33753120793" className="text-2xl font-bold text-yellow-700 hover:text-yellow-800" aria-label="Appeler le 07 53 12 07 93">
+                        07 53 12 07 93
                       </a>
                       <p className="text-sm text-gray-600">Disponible 24h/24 - 7j/7</p>
                     </div>
@@ -104,7 +104,7 @@ export default function ContactPage() {
                 <CardContent className="p-6 text-center">
                   <h2 className="text-2xl font-bold text-black mb-4">Intervention Immédiate</h2>
                   <p className="text-black mb-6">Besoin d&apos;un enlèvement urgent ? Appelez-nous maintenant !</p>
-                  <Button asChild size="lg" className="bg-black hover:bg-gray-800 text-white font-bold">
+                  <Button asChild size="lg" className="w-full sm:w-auto whitespace-normal sm:whitespace-nowrap text-center px-4 sm:px-8 bg-black hover:bg-gray-800 text-white font-bold">
                     <a href="tel:+33753120793" aria-label="Appeler maintenant pour une intervention immédiate">
                       <Phone className="w-5 h-5 mr-2" aria-hidden="true" />
                       APPELER MAINTENANT
@@ -115,7 +115,7 @@ export default function ContactPage() {
             </section>
 
             {/* Formulaire de contact rapide et engagements */}
-            <section aria-labelledby="demande-rapide-heading">
+            <section aria-labelledby="demande-rapide-heading" className="min-w-0">
               <Card>
                 <CardHeader>
                   <CardTitle id="demande-rapide-heading" className="text-2xl text-black">Demande Rapide</CardTitle>
@@ -129,7 +129,7 @@ export default function ContactPage() {
                         Pour une prise en charge optimale, utilisez notre formulaire complet qui nous permet de mieux
                         préparer votre enlèvement.
                       </p>
-                      <Button asChild size="lg" className="bg-yellow-500 hover:bg-yellow-600 text-black font-bold">
+                      <Button asChild size="lg" className="w-full sm:w-auto whitespace-normal sm:whitespace-nowrap text-center px-4 sm:px-8 bg-yellow-500 hover:bg-yellow-600 text-black font-bold">
                         <Link href="/formulaire">
                           ACCÉDER AU FORMULAIRE
                         </Link>
